@@ -5573,5 +5573,157 @@ react/cjs/react-jsx-runtime.production.min.js:
 */
 </script>
 <script>(function(){if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();</script>
+<script>/* products copy helper */
+(function () {
+  if (window.__jardCopyList) return;
+  window.__jardCopyList = true;
+  var KEY = 'jard.products.v1';
+  var BTN = 'jard-copy-list-btn', PANEL = 'jard-copy-list-panel';
+
+  var css = document.createElement('style');
+  css.textContent = [
+    '#' + BTN + '{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:10px 14px;border:0;border-radius:999px;background:#4d3533;color:#fdfcfb;font:600 13px/1.2 "Aime",system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}',
+    '#' + BTN + ':active{transform:scale(.97)}',
+    '#' + PANEL + '{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;background:#fdfcfb;border-top:1px solid #e6e0d8;box-shadow:0 -10px 30px rgba(0,0,0,.18);padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;direction:rtl;font-family:"Aime",system-ui,sans-serif;max-height:80vh;overflow:auto}',
+    '#' + PANEL + ' h3{margin:0 0 6px;font-size:16px;color:#1f1d1a}',
+    '#' + PANEL + ' p{margin:0 0 8px;font-size:13px;color:#4d3533}',
+    '#' + PANEL + ' textarea{width:100%;height:150px;box-sizing:border-box;direction:ltr;text-align:left;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #e6e0d8;border-radius:10px;padding:8px;background:#fff;color:#1f1d1a;resize:vertical}',
+    '#' + PANEL + ' .jcl-row{display:flex;gap:8px;justify-content:flex-start;margin-top:10px}',
+    '#' + PANEL + ' button{border:0;border-radius:10px;padding:10px 16px;font:600 13px "Aime",system-ui,sans-serif;cursor:pointer}',
+    '#jcl-close{background:#4d3533;color:#fdfcfb}',
+    '#jcl-again{background:#f4f1ec;color:#1f1d1a}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  function readProducts() {
+    var out = [];
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return out;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return out;
+      for (var i = 0; i < arr.length; i++) {
+        var p = arr[i] || {};
+        var name = String(p.name == null ? '' : p.name).trim();
+        if (!name) continue;
+        var c = Number(p.cartonPrice), u = Number(p.unitsPerCarton);
+        if (!isFinite(c)) c = 0;
+        if (!isFinite(u)) u = 0;
+        out.push({
+          id: p.id == null ? null : p.id,
+          name: name,
+          cartonPrice: c,
+          unitsPerCarton: u,
+          unitPrice: u > 0 ? Math.round((c / u) * 10000) / 10000 : 0
+        });
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(legacyCopy(text)); });
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+
+  function closePanel() {
+    var p = document.getElementById(PANEL);
+    if (p) p.remove();
+  }
+
+  function showPanel(payload, copied, count, note) {
+    closePanel();
+    var panel = document.createElement('div');
+    panel.id = PANEL;
+    panel.dir = 'rtl';
+
+    var h = document.createElement('h3');
+    h.textContent = 'قايمة المنتجات (' + count + ')';
+    panel.appendChild(h);
+
+    var msg = document.createElement('p');
+    msg.textContent = note || (copied ? '✅ اتنسخت. ابعت النص اللي تحت زي ما هو.' : 'مقدرتش أنسخ لوحده. دوس جوه الصندوق، اختار «تحديد الكل» وبعدين «نسخ».');
+    panel.appendChild(msg);
+
+    var ta = document.createElement('textarea');
+    ta.readOnly = true;
+    ta.dir = 'ltr';
+    ta.value = payload;
+    panel.appendChild(ta);
+
+    var row = document.createElement('div');
+    row.className = 'jcl-row';
+
+    var again = document.createElement('button');
+    again.id = 'jcl-again';
+    again.type = 'button';
+    again.textContent = 'انسخ تاني';
+    again.onclick = function () {
+      copyText(payload).then(function (ok) {
+        msg.textContent = ok ? '✅ اتنسخت. ابعت النص اللي فوق زي ما هو.' : 'لسه مقدرتش أنسخ. حدد النص بإيدك وانسخه.';
+      });
+    };
+
+    var close = document.createElement('button');
+    close.id = 'jcl-close';
+    close.type = 'button';
+    close.textContent = 'قفل';
+    close.onclick = closePanel;
+
+    row.appendChild(again);
+    row.appendChild(close);
+    panel.appendChild(row);
+    document.body.appendChild(panel);
+    try { ta.focus(); ta.select(); } catch (e) {}
+  }
+
+  var btn = document.createElement('button');
+  btn.id = BTN;
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'نسخ قايمة المنتجات');
+  btn.textContent = '📋 نسخ قايمة المنتجات';
+  btn.onclick = function () {
+    var rows = readProducts();
+    if (!rows.length) {
+      showPanel('', false, 0, 'مفيش منتجات محفوظة على الجهاز ده. ضيف منتجاتك من صفحة «المنتجات» الأول.');
+      var t = document.querySelector('#' + PANEL + ' textarea');
+      if (t) t.style.display = 'none';
+      return;
+    }
+    var payload = JSON.stringify({
+      type: 'jard-products',
+      v: 1,
+      exportedAt: new Date().toISOString(),
+      count: rows.length,
+      products: rows
+    });
+    copyText(payload).then(function (ok) { showPanel(payload, ok, rows.length); });
+  };
+  document.body.appendChild(btn);
+})();
+
+</script>
 </body>
 </html>
