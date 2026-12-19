@@ -5865,6 +5865,8 @@ react/cjs/react-jsx-runtime.production.min.js:
     '.ji-list-item .s{font-size:12px;color:#6f6862}',
     '.ji-list-item .amt{font-size:15px;font-weight:700;white-space:nowrap}',
     '.ji-empty{text-align:center;color:#6f6862;font-size:14px;padding:26px 10px}',
+    '.ji-hint{font-size:12px;color:#6f6862;margin:0 0 8px;line-height:1.5}',
+    '.ji-prod-empty{opacity:.55}',
     '.ji-pick{position:fixed;inset:0;z-index:2147483003;background:rgba(31,29,26,.45);display:flex;align-items:flex-end}',
     '.ji-pick .sheet{background:#fdfcfb;width:100%;max-height:80vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}',
     '.ji-pick .sheet h3{margin:0 0 10px;font-size:16px}',
@@ -5948,7 +5950,7 @@ react/cjs/react-jsx-runtime.production.min.js:
         var item = el('div', 'ji-list-item');
         var m = el('div', 'm');
         m.appendChild(el('div', 't', inv.customer && inv.customer.trim() ? inv.customer.trim() : 'بدون اسم'));
-        m.appendChild(el('div', 's', dateLine(inv.date) + ' — ' + (inv.rows || []).length + ' منتج'));
+        m.appendChild(el('div', 's', dateLine(inv.date) + ' — ' + (inv.rows || []).filter(hasQty).length + ' منتج'));
         item.appendChild(m);
         item.appendChild(el('div', 'amt', R((inv.totals && inv.totals.total) || 0) + ' ج'));
         item.onclick = function () { draft = JSON.parse(JSON.stringify(inv)); view = 'edit'; render(); };
@@ -5971,13 +5973,9 @@ react/cjs/react-jsx-runtime.production.min.js:
   }
 
   /* ---------- editor ---------- */
+  function hasQty(r) { return !!(num(r.carton) || num(r.units) || num(r.dmg)); }
   function newDraft() {
-    var ps = products();
-    var ids = todayIds();
-    var rows = ps.filter(function (p) { return ids.indexOf(p.id) >= 0; }).map(function (p) {
-      return { pid: p.id, name: p.name, unitsPerCarton: num(p.unitsPerCarton), unitPrice: unitPrice(p), carton: '', units: '', dmg: '' };
-    });
-    draft = { id: 'inv' + Date.now().toString(36), date: todayKey(), customer: '', rows: rows, discount: { kind: 'money', value: '' }, createdAt: Date.now() };
+    draft = { id: 'inv' + Date.now().toString(36), date: todayKey(), customer: '', rows: [], discount: { kind: 'money', value: '' }, createdAt: Date.now() };
   }
 
   function renderEdit() {
@@ -6008,11 +6006,12 @@ react/cjs/react-jsx-runtime.production.min.js:
     addBtn.style.marginBottom = '10px';
     c2.appendChild(addBtn);
 
+    c2.appendChild(el('div', 'ji-hint', 'المنتجات اللي فيها كمية بس هي اللي بتطلع في الفاتورة. ضيف المنتج من القايمة واكتب الكمية.'));
     if (!draft.rows.length) {
       c2.appendChild(el('div', 'ji-empty', 'مفيش منتجات في الفاتورة. دوس «ضيف منتج من القايمة».'));
     } else {
       draft.rows.forEach(function (row, idx) {
-        var line = el('div', 'ji-prod');
+        var line = el('div', 'ji-prod' + (hasQty(row) ? '' : ' ji-prod-empty'));
         var top = el('div', 'ji-prow');
         top.appendChild(el('div', 'ji-pname', row.name));
         var val = el('div', 'ji-val', G(rowValue(row)));
@@ -6049,7 +6048,7 @@ react/cjs/react-jsx-runtime.production.min.js:
         fields.appendChild(vf);
         line.appendChild(fields);
 
-        function refreshRow() { val.textContent = G(rowValue(row)); vcell.textContent = G(rowValue(row)); }
+        function refreshRow() { val.textContent = G(rowValue(row)); vcell.textContent = G(rowValue(row)); line.classList.toggle('ji-prod-empty', !hasQty(row)); }
 
         var del = mkBtn('✕', 'ghost', function () {
           draft.rows.splice(idx, 1);
@@ -6165,7 +6164,7 @@ react/cjs/react-jsx-runtime.production.min.js:
       id: draft.id,
       date: draft.date || todayKey(),
       customer: (draft.customer || '').trim(),
-      rows: draft.rows.map(function (r) {
+      rows: draft.rows.filter(hasQty).map(function (r) {
         return { pid: r.pid, name: r.name, unitsPerCarton: num(r.unitsPerCarton), unitPrice: num(r.unitPrice), carton: num(r.carton), units: num(r.units), dmg: num(r.dmg) };
       }),
       discount: { kind: draft.discount.kind, value: num(draft.discount.value) },
@@ -6185,7 +6184,7 @@ react/cjs/react-jsx-runtime.production.min.js:
   /* ---------- image ---------- */
   function drawInvoice(inv) {
     var t = inv.totals || compute(inv);
-    var rows = inv.rows || [];
+    var rows = (inv.rows || []).filter(hasQty);
     var W = 900;
     var headH = 172;
     var rowH = 64;
