@@ -5975,7 +5975,12 @@ react/cjs/react-jsx-runtime.production.min.js:
   /* ---------- editor ---------- */
   function hasQty(r) { return !!(num(r.carton) || num(r.units) || num(r.dmg)); }
   function newDraft() {
-    draft = { id: 'inv' + Date.now().toString(36), date: todayKey(), customer: '', rows: [], discount: { kind: 'money', value: '' }, createdAt: Date.now() };
+    var ps = products();
+    var ids = todayIds();
+    var rows = ps.filter(function (p) { return ids.indexOf(p.id) >= 0; }).map(function (p) {
+      return { pid: p.id, name: p.name, unitsPerCarton: num(p.unitsPerCarton), unitPrice: unitPrice(p), carton: '', units: '', dmg: '' };
+    });
+    draft = { id: 'inv' + Date.now().toString(36), date: todayKey(), customer: '', rows: rows, discount: { kind: 'money', value: '' }, createdAt: Date.now() };
   }
 
   function renderEdit() {
