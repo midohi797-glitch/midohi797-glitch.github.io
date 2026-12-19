@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fdfcfb">
+<meta name="color-scheme" content="light">
+<style>html{background:#f4f1ec;color-scheme:light!important}body{background:#f4f1ec;color-scheme:light!important}@media (prefers-color-scheme: dark){html,body{background:#f4f1ec;color-scheme:light!important}}</style>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="الجرد اليومي">
@@ -5576,7 +5578,168 @@ react/cjs/react-jsx-runtime.production.min.js:
 <script>/* shared helpers */
 !function(){if(!window.__jardProducts){window.__jardBaseProducts=r,window.__jardProducts=function(){var e,t=null;try{t=localStorage.getItem("jard.products.v1")}catch(r){t=null}if(null===t)e=r();else try{e=JSON.parse(t)}catch(r){e=[]}return Array.isArray(e)?e:[]}}function r(){try{for(var r=document.getElementsByTagName("script"),e=null,t=0;t<r.length;t++){var a=r[t].textContent||"";if(a.indexOf('ke("jard.products.v1",')>=0){e=a;break}}if(!e)return[];var n=e.indexOf('ke("jard.products.v1",'),i=e.indexOf("[",n);if(i<0)return[];for(var c=0,u=!1,d=!1,f=-1,l=i;l<e.length;l++){var s=e.charAt(l);if(u)d?d=!1:"\\"===s?d=!0:'"'===s&&(u=!1);else if('"'!==s)if("["!==s){if("]"!==s);else if(0===--c){f=l;break}}else c++;else u=!0}if(f<0)return[];var o=JSON.parse(e.slice(i,f+1));return Array.isArray(o)?o:[]}catch(r){return[]}}}();</script>
 <script>/* products copy helper */
-!function(){if(!window.__jardCopyList){window.__jardCopyList=!0;var e="jard-copy-list-btn",t="jard-copy-list-panel",n=document.createElement("style");n.textContent=["#"+e+'{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:10px 14px;border:0;border-radius:999px;background:#4d3533;color:#fdfcfb;font:600 13px/1.2 "Aime",system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}',"#"+e+":active{transform:scale(.97)}","#"+t+'{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;background:#fdfcfb;border-top:1px solid #e6e0d8;box-shadow:0 -10px 30px rgba(0,0,0,.18);padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;direction:rtl;font-family:"Aime",system-ui,sans-serif;max-height:80vh;overflow:auto}',"#"+t+" h3{margin:0 0 6px;font-size:16px;color:#1f1d1a}","#"+t+" p{margin:0 0 8px;font-size:13px;color:#4d3533}","#"+t+" textarea{width:100%;height:150px;box-sizing:border-box;direction:ltr;text-align:left;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #e6e0d8;border-radius:10px;padding:8px;background:#fff;color:#1f1d1a;resize:vertical}","#"+t+" .jcl-row{display:flex;gap:8px;justify-content:flex-start;margin-top:10px}","#"+t+' button{border:0;border-radius:10px;padding:10px 16px;font:600 13px "Aime",system-ui,sans-serif;cursor:pointer}',"#jcl-close{background:#4d3533;color:#fdfcfb}","#jcl-again{background:#f4f1ec;color:#1f1d1a}"].join("\n"),document.head.appendChild(n);var o=document.createElement("button");o.id=e,o.type="button",o.setAttribute("aria-label","نسخ قايمة المنتجات"),o.textContent="📋 نسخ قايمة المنتجات",o.onclick=function(){var e=function(){var e=[];try{var t=window.__jardProducts?window.__jardProducts():[];if(!Array.isArray(t))return e;for(var n=0;n<t.length;n++){var o=t[n]||{},r=String(null==o.name?"":o.name).trim();if(r){var i=Number(o.cartonPrice),a=Number(o.unitsPerCarton);isFinite(i)||(i=0),isFinite(a)||(a=0),e.push({id:null==o.id?null:o.id,name:r,cartonPrice:i,unitsPerCarton:a,unitPrice:a>0?Math.round(i/a*1e4)/1e4:0})}}}catch(e){}return e}();if(e.length){var n=JSON.stringify({type:"jard-products",v:1,exportedAt:(new Date).toISOString(),count:e.length,products:e});i(n).then(function(t){d(n,t,e.length)})}else{d("",!1,0,"مفيش منتجات محفوظة على الجهاز ده. ضيف منتجاتك من صفحة «المنتجات» الأول.");var o=document.querySelector("#"+t+" textarea");o&&(o.style.display="none")}},document.body.appendChild(o)}function r(e){try{var t=document.createElement("textarea");t.value=e,t.setAttribute("readonly",""),t.style.position="fixed",t.style.top="-1000px",t.style.opacity="0",document.body.appendChild(t),t.select(),t.setSelectionRange(0,e.length);var n=document.execCommand("copy");return document.body.removeChild(t),!!n}catch(e){return!1}}function i(e){return new Promise(function(t){navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(e).then(function(){t(!0)},function(){t(r(e))}):t(r(e))})}function a(){var e=document.getElementById(t);e&&e.remove()}function d(e,n,o,r){a();var d=document.createElement("div");d.id=t,d.dir="rtl";var c=document.createElement("h3");c.textContent="قايمة المنتجات ("+o+")",d.appendChild(c);var l=document.createElement("p");l.textContent=r||(n?"✅ اتنسخت. ابعت النص اللي تحت زي ما هو.":"مقدرتش أنسخ لوحده. دوس جوه الصندوق، اختار «تحديد الكل» وبعدين «نسخ»."),d.appendChild(l);var p=document.createElement("textarea");p.readOnly=!0,p.dir="ltr",p.value=e,d.appendChild(p);var u=document.createElement("div");u.className="jcl-row";var s=document.createElement("button");s.id="jcl-again",s.type="button",s.textContent="انسخ تاني",s.onclick=function(){i(e).then(function(e){l.textContent=e?"✅ اتنسخت. ابعت النص اللي فوق زي ما هو.":"لسه مقدرتش أنسخ. حدد النص بإيدك وانسخه."})};var x=document.createElement("button");x.id="jcl-close",x.type="button",x.textContent="قفل",x.onclick=a,u.appendChild(s),u.appendChild(x),d.appendChild(u),document.body.appendChild(d);try{p.focus(),p.select()}catch(e){}}}();</script>
+(function () {
+  if (window.__jardCopyList) return;
+  window.__jardCopyList = true;
+  var KEY = 'jard.products.v1';
+  var BTN = 'jard-copy-list-btn', PANEL = 'jard-copy-list-panel';
+
+  var css = document.createElement('style');
+  css.textContent = [
+    '#' + PANEL + '{position:fixed;left:0;right:0;bottom:0;z-index:2147483001;background:#fdfcfb;border-top:1px solid #e6e0d8;box-shadow:0 -10px 30px rgba(0,0,0,.18);padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;direction:rtl;font-family:"Aime",system-ui,sans-serif;max-height:80vh;overflow:auto}',
+    '#' + PANEL + ' h3{margin:0 0 6px;font-size:16px;color:#1f1d1a}',
+    '#' + PANEL + ' p{margin:0 0 8px;font-size:13px;color:#4d3533}',
+    '#' + PANEL + ' textarea{width:100%;height:150px;box-sizing:border-box;direction:ltr;text-align:left;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #e6e0d8;border-radius:10px;padding:8px;background:#fff;color:#1f1d1a;resize:vertical}',
+    '#' + PANEL + ' .jcl-row{display:flex;gap:8px;justify-content:flex-start;margin-top:10px}',
+    '#' + PANEL + ' button{border:0;border-radius:10px;padding:10px 16px;font:600 13px "Aime",system-ui,sans-serif;cursor:pointer}',
+    '#jcl-close{background:#4d3533;color:#fdfcfb}',
+    '#jcl-again{background:#f4f1ec;color:#1f1d1a}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  function readProducts() {
+    var out = [];
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return out;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return out;
+      for (var i = 0; i < arr.length; i++) {
+        var p = arr[i] || {};
+        var name = String(p.name == null ? '' : p.name).trim();
+        if (!name) continue;
+        var c = Number(p.cartonPrice), u = Number(p.unitsPerCarton);
+        if (!isFinite(c)) c = 0;
+        if (!isFinite(u)) u = 0;
+        out.push({
+          id: p.id == null ? null : p.id,
+          name: name,
+          cartonPrice: c,
+          unitsPerCarton: u,
+          unitPrice: u > 0 ? Math.round((c / u) * 10000) / 10000 : 0
+        });
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(legacyCopy(text)); });
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+
+  function closePanel() {
+    var p = document.getElementById(PANEL);
+    if (p) p.remove();
+  }
+
+  function showPanel(payload, copied, count, note) {
+    closePanel();
+    var panel = document.createElement('div');
+    panel.id = PANEL;
+    panel.dir = 'rtl';
+
+    var h = document.createElement('h3');
+    h.textContent = 'قايمة المنتجات (' + count + ')';
+    panel.appendChild(h);
+
+    var msg = document.createElement('p');
+    msg.textContent = note || (copied ? '✅ اتنسخت. ابعت النص اللي تحت زي ما هو.' : 'مقدرتش أنسخ لوحده. دوس جوه الصندوق، اختار «تحديد الكل» وبعدين «نسخ».');
+    panel.appendChild(msg);
+
+    var ta = document.createElement('textarea');
+    ta.readOnly = true;
+    ta.dir = 'ltr';
+    ta.value = payload;
+    panel.appendChild(ta);
+
+    var row = document.createElement('div');
+    row.className = 'jcl-row';
+
+    var again = document.createElement('button');
+    again.id = 'jcl-again';
+    again.type = 'button';
+    again.textContent = 'انسخ تاني';
+    again.onclick = function () {
+      copyText(payload).then(function (ok) {
+        msg.textContent = ok ? '✅ اتنسخت. ابعت النص اللي فوق زي ما هو.' : 'لسه مقدرتش أنسخ. حدد النص بإيدك وانسخه.';
+      });
+    };
+
+    var close = document.createElement('button');
+    close.id = 'jcl-close';
+    close.type = 'button';
+    close.textContent = 'قفل';
+    close.onclick = closePanel;
+
+    row.appendChild(again);
+    row.appendChild(close);
+    panel.appendChild(row);
+    document.body.appendChild(panel);
+    try { ta.focus(); ta.select(); } catch (e) {}
+  }
+
+  var btn = document.createElement('button');
+  btn.id = BTN;
+  btn.type = 'button';
+  btn.className = 'file-button is-compact is-pill';
+  btn.setAttribute('data-variant', 'secondary');
+  btn.setAttribute('aria-label', 'نسخ قايمة المنتجات');
+  btn.textContent = '📋 نسخ قايمة المنتجات';
+  btn.onclick = function () {
+    var rows = readProducts();
+    if (!rows.length) {
+      showPanel('', false, 0, 'مفيش منتجات محفوظة على الجهاز ده. ضيف منتجاتك من صفحة «المنتجات» الأول.');
+      var t = document.querySelector('#' + PANEL + ' textarea');
+      if (t) t.style.display = 'none';
+      return;
+    }
+    var payload = JSON.stringify({
+      type: 'jard-products',
+      v: 1,
+      exportedAt: new Date().toISOString(),
+      count: rows.length,
+      products: rows
+    });
+    copyText(payload).then(function (ok) { showPanel(payload, ok, rows.length); });
+  };
+
+  /* الزرار جوه تبويب المنتجات، تحت زرار تحديث الأسعار */
+  function mountBtn() {
+    var anchor = document.querySelector('.jard-update');
+    if (!anchor || !anchor.parentNode) return;
+    if (btn.parentNode === anchor.parentNode) return;
+    anchor.parentNode.insertBefore(btn, anchor.nextSibling);
+  }
+  mountBtn();
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(mountBtn).observe(document.body, { childList: true, subtree: true });
+  }
+})();
+
+</script>
 <script>/* invoices module */
 /* ---- jard invoices module ---- */
 (function () {
@@ -5735,11 +5898,13 @@ react/cjs/react-jsx-runtime.production.min.js:
     document.body.style.overflow = 'hidden';
     view = 'list';
     render();
+    syncTab(true);
   }
   function close() {
     root.style.display = 'none';
     document.body.style.overflow = '';
     imageUrl = null;
+    syncTab(false);
   }
 
   function bar(title, actions) {
@@ -6185,13 +6350,28 @@ react/cjs/react-jsx-runtime.production.min.js:
     if (view === 'image') return renderImage();
   }
 
-  /* ---------- entry button ---------- */
-  var btn = el('button', null, '🧾 الفواتير');
-  btn.id = 'jard-inv-btn';
-  btn.type = 'button';
-  btn.setAttribute('aria-label', 'الفواتير');
-  btn.onclick = open;
-  document.body.appendChild(btn);
+  /* ---------- الفواتير كزرار في شريط التبويبات ---------- */
+  var tabBtn = null;
+  function syncTab(on) {
+    if (tabBtn) tabBtn.setAttribute('data-variant', on ? 'primary' : 'secondary');
+  }
+  function mountTab() {
+    var nav = document.querySelector('.jard-tabs');
+    if (!nav) return;
+    if (tabBtn && nav.contains(tabBtn)) return;
+    if (tabBtn && tabBtn.parentNode) tabBtn.parentNode.removeChild(tabBtn);
+    tabBtn = el('button', 'file-button is-compact is-pill', '🧾 الفواتير');
+    tabBtn.type = 'button';
+    tabBtn.id = 'jard-inv-tab';
+    tabBtn.setAttribute('aria-label', 'الفواتير');
+    tabBtn.setAttribute('data-variant', root.style.display === 'block' ? 'primary' : 'secondary');
+    tabBtn.onclick = open;
+    nav.appendChild(tabBtn);
+  }
+  mountTab();
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(mountTab).observe(document.body, { childList: true, subtree: true });
+  }
 
   window.__jardInvoiceDraft = function () { return draft; };
 })();
