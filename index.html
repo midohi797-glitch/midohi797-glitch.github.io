@@ -5723,7 +5723,17 @@ react/cjs/react-jsx-runtime.production.min.js:
       count: rows.length,
       products: rows
     });
-    copyText(payload).then(function (ok) { showPanel(payload, ok, rows.length); });
+    // اللوحة بتظهر على طول بالنص، وحالة النسخ بتتحدث بعدها
+    showPanel(payload, null, rows.length, 'بنسخ القايمة…');
+    var settled = false;
+    function done(ok) {
+      if (settled) return;
+      settled = true;
+      var msg = document.querySelector('#' + PANEL + ' p');
+      if (msg) msg.textContent = ok ? '✅ اتنسخت. ابعت النص اللي تحت زي ما هو.' : 'لو النسخ التلقائي مش شغال: دوس جوه الصندوق، اختار «تحديد الكل» وبعدين «نسخ».';
+    }
+    copyText(payload).then(done, function () { done(false); });
+    setTimeout(function () { done(false); }, 2500);
   };
 
   /* الزرار جوه تبويب المنتجات، تحت زرار تحديث الأسعار */
