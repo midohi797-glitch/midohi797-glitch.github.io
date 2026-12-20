@@ -5875,7 +5875,14 @@ react/cjs/react-jsx-runtime.production.min.js:
     '.ji-toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:#1f1d1a;color:#fdfcfb;padding:10px 16px;border-radius:999px;font:600 13px ' + UI + ';z-index:2147483004;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}',
     '.ji-toast.on{opacity:1}',
     '.ji-img{width:100%;border:1px solid #e6e0d8;border-radius:12px;background:#fff}',
-    '.ji-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}'
+    '.ji-zoom{position:fixed;inset:0;z-index:2147483006;background:rgba(15,14,13,.96);overflow:auto;-webkit-overflow-scrolling:touch;padding:58px 0 24px}',
+    '.ji-zoom img{display:block;width:100%;height:auto;max-width:none;margin:0 auto;background:#fff}',
+    '.ji-zoom-x{position:fixed;top:10px;left:10px;z-index:2147483007;width:46px;height:46px;border:0;border-radius:999px;background:#fdfcfb;color:#1f1d1a;font:700 18px/1 sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}',
+    '.ji-zoom-x2{display:block;margin:14px auto 4px;padding:12px 22px;border:0;border-radius:12px;background:#fdfcfb;color:#1f1d1a;font:700 14px ' + UI + ';cursor:pointer}',
+    '.ji-actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;margin-top:12px}',
+    '.ji-actions .ji-btn{flex:1 1 0;min-width:0;white-space:nowrap}',
+    '.ji-thumb{flex:0 0 auto;width:64px;height:64px;padding:3px;border:1px solid #e6e0d8;border-radius:10px;background:#fff;overflow:hidden;cursor:zoom-in;display:flex;align-items:center;justify-content:center}',
+    '.ji-thumb img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}',
   ].join('\n');
   document.head.appendChild(css);
 
@@ -6310,6 +6317,38 @@ react/cjs/react-jsx-runtime.production.min.js:
     return cv;
   }
 
+  var zoomEl = null;
+  function zoomKey(e) { if (e && e.key === 'Escape') closeZoom(); }
+  function closeZoom() {
+    if (zoomEl && zoomEl.parentNode) zoomEl.parentNode.removeChild(zoomEl);
+    zoomEl = null;
+    document.removeEventListener('keydown', zoomKey);
+    document.body.style.overflow = '';
+  }
+  function openZoom(src) {
+    closeZoom();
+    var box = el('div', 'ji-zoom');
+    var im = el('img');
+    im.src = src;
+    im.alt = 'صورة الفاتورة';
+    var x = el('button', 'ji-zoom-x', '✕');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'قفل الصورة');
+    x.onclick = function (ev) { ev.stopPropagation(); closeZoom(); };
+    box.appendChild(im);
+    box.appendChild(x);
+    var x2 = el('button', 'ji-zoom-x2', 'قفل الصورة');
+    x2.type = 'button';
+    x2.onclick = function (ev) { ev.stopPropagation(); closeZoom(); };
+    box.appendChild(x2);
+    box.onclick = function (ev) { if (ev.target === box) closeZoom(); };
+    document.body.appendChild(box);
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', zoomKey);
+    zoomEl = box;
+    try { box.scrollIntoView({ block: 'start' }); } catch (e) {}
+  }
+
   function renderImage() {
     root.textContent = '';
     root.appendChild(bar('صورة الفاتورة', [mkBtn('رجوع', 'ghost', function () { view = 'edit'; render(); })]));
@@ -6327,6 +6366,15 @@ react/cjs/react-jsx-runtime.production.min.js:
     wrap.appendChild(card);
 
     var acts = el('div', 'ji-actions');
+    var thumbBtn = el('button', 'ji-thumb');
+    thumbBtn.type = 'button';
+    thumbBtn.setAttribute('aria-label', 'اعرض صورة الفاتورة بملء الشاشة');
+    var thumb = el('img');
+    thumb.src = url;
+    thumb.alt = 'معاينة صورة الفاتورة';
+    thumbBtn.appendChild(thumb);
+    thumbBtn.onclick = function () { openZoom(url); };
+    acts.appendChild(thumbBtn);
     var shareBtn = mkBtn('مشاركة الصورة', 'pri', function () {
       cv.toBlob(function (blob) {
         if (!blob) { toast('مقدرتش أجهز الصورة'); return; }
@@ -6351,6 +6399,7 @@ react/cjs/react-jsx-runtime.production.min.js:
     acts.appendChild(shareBtn);
     acts.appendChild(saveBtn2);
     wrap.appendChild(acts);
+    wrap.appendChild(el('div', 'ji-hint', 'دوس على المعاينة الصغيرة تشوف الفاتورة بملء الشاشة. اسحب لتحت لو الصورة طويلة، واقفل بالزرار اللي فوق.'));
 
     var hint = el('div', 'ji-empty', 'الصورة دي نهائية وجاهزة تبعتها للعميل. لو المشاركة مش شغالة، الصورة بتتحفظ في التحميلات.');
     wrap.appendChild(hint);
