@@ -1,4 +1,6 @@
-const CACHE = 'jard-friend-shell-v1';
+const CACHE = 'jard-friend-shell-v2';
+const FAMILY = 'jard-friend-shell-';
+const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-192-maskable.png', '/icon-512-maskable.png'];
 
 self.addEventListener('install', (e) => {
@@ -12,7 +14,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k.indexOf(FAMILY) === 0 && k !== CACHE).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -20,6 +22,10 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  // only handle this app's own path
+  if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       try {
@@ -40,7 +46,7 @@ self.addEventListener('fetch', (e) => {
     if (hit) return hit;
     try {
       const res = await fetch(req);
-      if (res && res.ok && new URL(req.url).origin === location.origin) c.put(req, res.clone());
+      if (res && res.ok) c.put(req, res.clone());
       return res;
     } catch (err) {
       return Response.error();
