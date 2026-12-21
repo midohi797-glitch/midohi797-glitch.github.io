@@ -74,7 +74,7 @@
       var v = norm(valEl.innerText || '');
       label = label.replace(v, '');
       label = norm(label).replace(/[+−\-]\s*$/, '').trim();
-      if (label && !(label in map)) map[label] = num(v);
+      if (label && !(label in map)) map[label] = Math.abs(num(v));   // الشاشة بتحط سالب قبل الخصومات — القيمة نفسها موجبة
     }
     return map;
   }
