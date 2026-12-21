@@ -6,7 +6,7 @@
   if (window.__jardUploader) return;
   window.__jardUploader = true;
 
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwp2NHmLH2p6Uo8ZYx8VkI7RwbNBJYONQ0FmrndgbJZ1ppt9CSJkX-iv_Jk3VClFZB-/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyy56Chto08CYEkPIDubYFErZ-Y1DxdalopJ8ToxPSNtAIfIjiNQv7V5otDW1e3KKa1/exec';
   var CODE_KEY = 'jard.repcode.v1';
   var COUNT_KEY = 'jard.upload.count.v1';
 
@@ -202,7 +202,7 @@
           method: 'POST', mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: body
-        }).then(function () { done(true, ''); }).catch(function () { done(false, ''); });
+        }).then(function () { done(false, ''); }).catch(function () { done(false, ''); });
       });
   }
 
@@ -254,6 +254,7 @@
         toast(msg, true);
         return;
       }
+      if (!res || res.ok !== true) { toast('الرفع ماحصلش — اتأكد من النت وجرّب تاني.', true); return; }
       var lines = p.payload.lines.length;
       var extra = '';
       if (!p.meta.hasCount) extra += '\nعدّ الفلوس مش مقروء — افتح «التفريدة» وارفع تاني لو عايز المقارنة.';
