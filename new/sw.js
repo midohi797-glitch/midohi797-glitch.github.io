@@ -1,4 +1,4 @@
-const CACHE = 'jard-friend-shell-v2';
+const CACHE = 'jard-friend-shell-v3';
 const FAMILY = 'jard-friend-shell-';
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-192-maskable.png', '/icon-512-maskable.png'];
@@ -24,8 +24,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  // only handle this app's own path
-  if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;
+  // never answer for another app living under its own path on this origin
+  if (url.pathname.indexOf(SCOPE_PATH + 'new/') === 0) return;
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       try {
