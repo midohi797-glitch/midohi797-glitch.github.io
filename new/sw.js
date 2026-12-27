@@ -1,4 +1,4 @@
-const CACHE = 'jard-friend-shell-v4';
+const CACHE = 'jard-friend-shell-v5';
 const FAMILY = 'jard-friend-shell-';
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-192-maskable.png', '/icon-512-maskable.png'];
@@ -6,7 +6,12 @@ const ASSETS = ['./', './index.html', './manifest.webmanifest', '/icon-192.png',
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll(ASSETS);
+    await Promise.all(ASSETS.map(async (u) => {
+      try {
+        const res = await fetch(new Request(u, { cache: 'reload' }));
+        if (res && res.ok) await c.put(u, res);
+      } catch (err) {}
+    }));
     await self.skipWaiting();
   })());
 });
@@ -29,7 +34,7 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       try {
-        const res = await fetch(req);
+        const res = await fetch(req.url, { cache: 'reload', credentials: 'same-origin' });
         const c = await caches.open(CACHE);
         c.put('./index.html', res.clone());
         return res;
