@@ -1,4 +1,4 @@
-const CACHE = 'jard-shell-v6';
+const CACHE = 'jard-shell-v7';
 const FAMILY = 'jard-shell-';
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-192-maskable.png', './icon-512-maskable.png'];
